@@ -1,0 +1,90 @@
+/* 劳动教育博客自定义美化样式（butterfly inject） */
+
+/* 浅色模式纸感底色 */
+body {
+  background: #f5f6f2;
+}
+[data-theme='dark'] body {
+  background: #121212;
+}
+
+/* 头图遮罩：墨绿渐变，保证标题可读 */
+#page-header::before {
+  background: linear-gradient(180deg, rgba(30, 58, 47, 0.16) 0%, rgba(30, 58, 47, 0.42) 100%) !important;
+}
+
+/* 首页文章卡片：圆角 + 软阴影 + 悬浮上浮 */
+.recent-post-item {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(60, 90, 75, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.recent-post-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(60, 90, 75, 0.14);
+}
+
+/* 侧栏卡片统一圆角软阴影 */
+#aside-content .card-widget {
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(60, 90, 75, 0.08);
+}
+
+/* 文章/页面主体容器圆角 */
+#post,
+#page,
+#archive,
+#tag,
+#category {
+  border-radius: 12px;
+}
+
+/* 长表格（清洗前后 50 行样例）：限高滚动 + sticky 表头 + 斑马纹 */
+#article-container .table-wrap {
+  max-height: 460px;
+  overflow: auto;
+  border: 1px solid #e2ebe5;
+  border-radius: 10px;
+}
+#article-container table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+#article-container table th {
+  background: #4a9d7e;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+#article-container table td,
+#article-container table th {
+  padding: 6px 10px;
+  border: 1px solid #e2ebe5;
+  white-space: nowrap;
+}
+#article-container table tr:nth-child(even) td {
+  background: rgba(74, 157, 126, 0.06);
+}
+[data-theme='dark'] #article-container .table-wrap {
+  border-color: #2c3a33;
+}
+[data-theme='dark'] #article-container table td,
+[data-theme='dark'] #article-container table th {
+  border-color: #2c3a33;
+}
+
+/* 导航栏毛玻璃 */
+#nav {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 页脚文字间距 */
+#footer-wrap {
+  letter-spacing: 0.02em;
+}
