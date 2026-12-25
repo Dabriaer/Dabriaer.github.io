@@ -40,10 +40,10 @@ body {
   border-radius: 12px;
 }
 
-/* 长表格（清洗前后 50 行样例）：限高滚动 + sticky 表头 + 斑马纹 */
+/* 长表格（清洗前后 50 行样例）：完整展示不滚动 + 绿表头 + 斑马纹 */
 #article-container .table-wrap {
-  max-height: 460px;
-  overflow: auto;
+  max-height: none;
+  overflow: visible;
   border: 1px solid #e2ebe5;
   border-radius: 10px;
 }
@@ -57,15 +57,12 @@ body {
 #article-container table th {
   background: #4a9d7e;
   color: #fff;
-  position: sticky;
-  top: 0;
-  z-index: 1;
 }
 #article-container table td,
 #article-container table th {
   padding: 6px 10px;
   border: 1px solid #e2ebe5;
-  white-space: nowrap;
+  white-space: normal;
 }
 #article-container table tr:nth-child(even) td {
   background: rgba(74, 157, 126, 0.06);
